@@ -1,49 +1,93 @@
-# Astro Starter Kit: Minimal
+# Intratela — Site (Astro + Tailwind)
 
+This repository contains the Intratela marketing site built with Astro and Tailwind. It includes page routes, layouts, components, and a small Netlify form integration for contact messages.
+
+## Quick links
+
+- package.json: `package.json`
+- Astro config: `astro.config.mjs`
+- Netlify config: `netlify.toml`
+- Public assets: `public/`
+- Pages / routes: `src/pages/`
+  - Main: `src/pages/index.astro`
+  - Contact: `src/pages/contact.astro`
+- Layouts & components:
+  - `src/layouts/BaseLayout.astro`
+  - `src/components/BaseHead.astro`
+  - `src/components/Header.astro`, `src/components/NavMain.astro`
+  - `src/components/Footer.astro`
+  - `src/components/FormNetlify.astro`
+  - Input components: `src/components/InputText.astro`, `src/components/InputTextarea.astro`
+- Styles & fonts:
+  - `src/styles/global.css`
+  - `src/styles/fonts.css`
+- Assets: `src/assets/`
+
+## Getting started (pnpm)
+
+1. Install dependencies
+
+```sh
+pnpm install
 ```
-npm create astro@latest -- --template minimal
+
+2. Run local dev server
+
+```sh
+pnpm dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+Astro + Vite will serve the site (usually at http://localhost:4321).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+3. Build for production
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+pnpm build
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+4. Preview a production build locally
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```sh
+pnpm preview
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Editing content
 
-## 🧞 Commands
+- Add or edit pages in src/pages/ — each .astro file becomes a route.
+- Shared layout: src/layouts/BaseLayout.astro. Per-page head/SEO via src/components/BaseHead.astro.
+- Reusable UI: src/components/.
 
-All commands are run from the root of the project, from a terminal:
+## Forms
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
+- Contact form uses Netlify form handling via src/components/FormNetlify.astro. See src/pages/contact.astro and netlify.toml.
 
-## 👀 Want to learn more?
+## Styling & fonts
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Tailwind utilities are used in src/styles/global.css. Tailwind is configured through Vite in astro.config.mjs.
+- Custom fonts are declared in src/styles/fonts.css and preloaded in BaseHead.
 
-npx prettier --write src/components
+## Deployment (Netlify)
+
+- netlify.toml is present and configured to run astro build. When configuring Netlify, set:
+  - Build command: pnpm run build
+  - Publish directory: dist
+- If using Netlify Functions, the project uses netlify/functions per netlify.toml.
+
+## Resources
+
+- Astro docs: https://docs.astro.build
+- Tailwind: https://tailwindcss.com
+- Netlify docs: https://docs.netlify.com
+
+## Formatting
+
+To format components with Prettier via pnpm:
+
+```sh
+pnpm dlx prettier --write src/components
+```
+
+## Notes
+
+- Update font preload in BaseHead if you change font files or paths.
+- SVGs and other assets live in src/assets/.
