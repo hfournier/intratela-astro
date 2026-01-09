@@ -14,7 +14,7 @@ const { title, body, cta } = Astro.props;
 >
   <slot name="svg" />
   <h3 class="font-cunia text-secondary-700">{title}</h3>
-  <p class="flex-grow">
+  <p class="grow">
     {body}
   </p>
   <ButtonLink href={cta.link} size="sm">
